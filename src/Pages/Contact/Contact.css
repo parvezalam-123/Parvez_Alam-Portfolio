@@ -1,0 +1,306 @@
+/* =====================================================
+   CONTACT SECTION
+   ===================================================== */
+
+.contact {
+    margin-left: 90px;
+    margin-bottom: 40px;
+    width: calc(100% - 90px);
+    padding: 50px 20px;
+}
+
+.contact h2 {
+    font-weight: bold;
+    color: var(--primary-accent);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.contact hr {
+    color: var(--border-accent);
+    width: 150px;
+    margin: 10px auto 40px auto;
+    border: 2px solid;
+    border-radius: 2px;
+}
+
+/* =====================================================
+   CONTACT CARD
+   ===================================================== */
+
+.card0 {
+    box-shadow: var(--shadow-card);
+    border-radius: 20px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card0::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 200, 83, 0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.card0:hover::before {
+    opacity: 1;
+}
+
+.card0:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+}
+
+.card1 .image {
+    padding: 30px;
+    margin-top: 30px;
+    height: 100%;
+    width: 100%;
+}
+
+.card2 {
+    margin: 20px;
+}
+
+.border-line {
+    border-right: 1px solid var(--border-color);
+}
+
+/* =====================================================
+   FORM INPUTS
+   ===================================================== */
+
+::placeholder {
+    color: var(--muted-text);
+    opacity: 1;
+    font-weight: 400;
+}
+
+input,
+textarea {
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    width: 100%;
+    background-color: var(--card-bg);
+    color: var(--paragraph-text);
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.15) !important;
+    outline: none !important;
+    border-color: var(--primary-accent);
+    transform: translateY(-2px);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* =====================================================
+   SUBMIT BUTTON
+   ===================================================== */
+
+.button {
+    background: var(--gradient-primary);
+    background-size: 200% 200%;
+    color: white;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 15px;
+    padding: 12px 30px;
+    width: 100%;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    animation: gradientFlow 5s ease infinite;
+}
+
+.button:hover {
+    background: var(--gradient-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    animation: none;
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button:focus {
+    box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.3);
+    outline: none;
+}
+
+/* =====================================================
+   DIVIDER LINE
+   ===================================================== */
+
+.line {
+    height: 2px;
+    width: 44%;
+    background-color: var(--border-color);
+    margin-top: 10px;
+}
+
+.or {
+    display: flex;
+    font-size: 18px;
+    width: 12%;
+    font-weight: 600;
+    justify-content: center;
+    align-items: center;
+    color: var(--paragraph-text);
+}
+
+/* =====================================================
+   SOCIAL ICONS
+   ===================================================== */
+
+.social-icon {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    color: var(--primary-accent);
+}
+
+.social-icon:hover {
+    transform: scale(1.2) translateY(-3px);
+    filter: drop-shadow(0 4px 8px rgba(0, 200, 83, 0.4));
+}
+
+/* =====================================================
+   RESPONSIVE - TABLET
+   ===================================================== */
+
+@media (max-width: 1024px) {
+    .contact {
+        margin-left: 80px;
+        width: calc(100% - 80px);
+        padding: 40px 15px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+   ===================================================== */
+
+@media (max-width: 768px) {
+    .contact {
+        margin-left: 0;
+        width: 100%;
+        padding: 30px 10px;
+    }
+
+    .contact hr {
+        width: 120px;
+    }
+
+    .card2 {
+        margin: 15px;
+    }
+
+    .card1 .image {
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .border-line {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+
+    .line {
+        width: 38%;
+    }
+
+    .or {
+        width: 24%;
+        font-size: 16px;
+    }
+
+    input,
+    textarea {
+        font-size: 0.95rem;
+    }
+
+    .button {
+        font-size: 16px;
+        padding: 12px 25px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE - SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 480px) {
+    .contact {
+        padding: 20px 5px;
+    }
+
+    .card2 {
+        margin: 10px;
+    }
+
+    .line {
+        width: 32%;
+    }
+
+    .or {
+        width: 36%;
+        font-size: 14px;
+    }
+
+    input,
+    textarea {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+
+    .button {
+        font-size: 15px;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+    .social-icon:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        animation: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    .button:hover,
+    .social-icon:hover {
+        transform: none;
+    }
+}

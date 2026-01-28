@@ -1,0 +1,244 @@
+/* =====================================================
+   ABOUT SECTION
+   ===================================================== */
+
+.about {
+    margin: 30px 0;
+    margin-left: 90px;
+    padding: 40px 30px;
+    box-shadow: var(--shadow-card);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--section-bg);
+    border: 1px solid var(--border-color);
+}
+
+.about::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--gradient-accent);
+    border-radius: 20px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.about:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-5px);
+}
+
+.about:hover::before {
+    opacity: 1;
+}
+
+/* =====================================================
+   ABOUT IMAGE
+   ===================================================== */
+
+.about-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.about-img img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid var(--border-color);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+}
+
+.about-img img:hover {
+    border-color: var(--primary-accent);
+    transform: scale(1.02);
+    box-shadow: var(--shadow-hover);
+}
+
+/* =====================================================
+   ABOUT CONTENT
+   ===================================================== */
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+}
+
+.about-content h1 {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.about-content h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    transition: width 0.4s ease;
+    border-radius: 2px;
+}
+
+.about:hover .about-content h1::after {
+    width: 60%;
+}
+
+.about-content p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 15px;
+    color: var(--paragraph-text);
+    font-weight: 400;
+    letter-spacing: 0.3px;
+}
+
+.about-content p strong {
+    color: var(--primary-accent);
+    font-weight: 600;
+}
+
+.about-content h6 {
+    color: var(--secondary-accent);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* =====================================================
+   RESPONSIVE - TABLET
+   ===================================================== */
+
+@media (max-width: 1024px) {
+    .about {
+        margin-left: 80px;
+        padding: 35px 25px;
+    }
+
+    .about-img img {
+        max-width: 400px;
+    }
+
+    .about-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .about-content p {
+        font-size: 1rem;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+   ===================================================== */
+
+@media (max-width: 768px) {
+    .about {
+        margin-left: 0;
+        margin: 20px 10px;
+        padding: 25px 20px;
+    }
+
+    .about-img {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+
+    .about-img img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .about-content {
+        padding: 10px;
+    }
+
+    .about-content h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+
+    .about-content p {
+        font-size: 0.95rem;
+        text-align: left;
+        line-height: 1.7;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE - SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 480px) {
+    .about {
+        margin: 15px 5px;
+        padding: 20px 15px;
+    }
+
+    .about-img img {
+        border-radius: 12px;
+    }
+
+    .about-content h1 {
+        font-size: 1.6rem;
+    }
+
+    .about-content p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+    .about:hover {
+        transform: none;
+    }
+
+    .about-img img:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about,
+    .about-img img,
+    .about-content h1::after {
+        transition: none;
+    }
+
+    .about:hover {
+        transform: none;
+    }
+}

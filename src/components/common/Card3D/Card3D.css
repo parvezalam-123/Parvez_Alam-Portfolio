@@ -1,0 +1,45 @@
+.card-3d-container {
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.card-3d-front,
+.card-3d-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-3d-front {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+.card-3d-back {
+    background: var(--card-bg);
+    border: 1px solid var(--primary-accent);
+    box-shadow: var(--shadow-hover);
+    transform: rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-3d {
+        transform: none !important;
+    }
+}

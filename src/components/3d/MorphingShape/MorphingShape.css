@@ -1,0 +1,40 @@
+.morphing-shape {
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 300px;
+    z-index: 0;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+#light .morphing-shape {
+    opacity: 0.3;
+}
+
+#dark .morphing-shape {
+    opacity: 0.6;
+}
+
+@media (max-width: 1024px) {
+    .morphing-shape {
+        width: 200px;
+        height: 200px;
+        right: 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .morphing-shape {
+        display: none;
+    }
+}
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+    .morphing-shape {
+        display: none;
+    }
+}

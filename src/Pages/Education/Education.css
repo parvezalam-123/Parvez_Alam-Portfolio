@@ -1,0 +1,219 @@
+.education {
+    margin-top: 30px;
+    margin-left: 70px;
+    padding-bottom: 50px;
+}
+
+.education h2 {
+    font-weight: bold;
+    color: var(--primary-accent);
+}
+
+.education hr {
+    color: var(--border-accent);
+    width: 400px;
+    margin: 10px auto;
+    border: 1px solid;
+    margin-bottom: 40px;
+}
+
+.education-timeline {
+    position: relative;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+.education-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: var(--timeline-line);
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--timeline-icon-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    position: absolute;
+    left: calc(50% - 30px);
+    /* Center the icon: 50% minus half the icon width */
+    z-index: 2;
+    box-shadow: 0 0 0 4px var(--section-bg), 0 0 0 8px var(--timeline-icon-bg);
+    animation: pulse 2s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 4px var(--section-bg), 0 0 0 8px var(--timeline-icon-bg);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px var(--section-bg), 0 0 0 12px var(--timeline-icon-bg);
+    }
+}
+
+.timeline-icon:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 4px var(--section-bg), 0 0 0 15px var(--timeline-icon-bg);
+}
+
+.timeline-content {
+    width: 45%;
+    background: var(--timeline-card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.timeline-content::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--primary-accent), var(--tertiary-accent));
+    border-radius: 15px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.timeline-content:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 15px 40px rgba(3, 176, 101, 0.3);
+}
+
+.timeline-content:hover::before {
+    opacity: 1;
+}
+
+.timeline-content h3 {
+    color: var(--primary-accent);
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover h3 {
+    transform: translateZ(10px);
+    text-shadow: 0 4px 8px rgba(0, 200, 83, 0.3);
+}
+
+.timeline-content h4 {
+    color: var(--secondary-accent);
+    font-size: 16px;
+    margin-bottom: 8px;
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover h4 {
+    transform: translateZ(8px);
+}
+
+.timeline-date {
+    color: var(--tertiary-accent);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 15px;
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover .timeline-date {
+    transform: translateZ(6px);
+}
+
+.timeline-content p {
+    color: var(--paragraph-text);
+    line-height: 1.6;
+    font-size: 15px;
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover p {
+    transform: translateZ(5px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .education {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .education hr {
+        width: 220px;
+    }
+
+    .education-timeline::before {
+        left: 30px;
+    }
+
+    .timeline-item {
+        flex-direction: column !important;
+        padding-left: 70px;
+    }
+
+    .timeline-icon {
+        left: 30px;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    .timeline-content {
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    .timeline-content h3 {
+        font-size: 18px;
+    }
+
+    .timeline-content h4 {
+        font-size: 14px;
+    }
+}
